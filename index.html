@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XI'AN SECRETS</title>
+<style>
+:root{--bg:#08060d;--panel:#100c18;--panel2:#171020;--purple:#8b3dff;--purple2:#b56cff;--text:#f5efff;--muted:#a79ab5;--line:#2b2035;--danger:#ff4f91}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 50% -10%,#2a0d46 0,#0a0710 42%,#050407 100%);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit} button{cursor:pointer}
+.app{display:grid;grid-template-columns:230px minmax(0,720px) 270px;gap:20px;max-width:1250px;margin:auto;padding:20px}
+.sidebar,.rightbar,.composer,.post,.modal-card{background:rgba(16,12,24,.88);border:1px solid var(--line);box-shadow:0 18px 60px #0007;border-radius:20px}
+.sidebar{position:sticky;top:20px;height:calc(100vh - 40px);padding:20px;display:flex;flex-direction:column}
+.logo{font-weight:900;letter-spacing:4px;font-size:22px}.logo span{display:block;color:var(--purple2);font-size:9px;letter-spacing:3px;margin-top:6px}
+.nav{margin-top:30px;display:grid;gap:8px}.nav button{background:none;border:0;color:var(--muted);padding:12px;border-radius:12px;text-align:left}.nav button:hover,.nav button.active{background:#241534;color:white}
+.small-user{margin-top:auto;border-top:1px solid var(--line);padding-top:15px;display:flex;gap:10px;align-items:center}
+.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#4c1979,#bd62ff);display:grid;place-items:center;font-weight:800;flex:none}
+.main{min-width:0}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.search{width:100%;background:#100c18;border:1px solid var(--line);color:white;border-radius:14px;padding:12px 14px;outline:none}.composer{padding:16px;margin-bottom:16px}.composer textarea,.modal-card textarea,.modal-card input,.modal-card select{width:100%;background:#0a0710;color:white;border:1px solid var(--line);border-radius:12px;padding:12px;outline:none;margin-bottom:10px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center}.btn{border:0;border-radius:12px;padding:10px 14px;color:white;background:#241534}.btn.primary{background:linear-gradient(135deg,#7025d8,#a34dff);box-shadow:0 0 22px #8b3dff33}.btn.small{padding:7px 10px;font-size:13px}
+.post{padding:16px;margin-bottom:14px}.post-head{display:flex;gap:10px;align-items:center}.post-head strong{font-size:14px}.muted{color:var(--muted);font-size:12px}.case{margin-left:auto;color:var(--purple2);font-size:11px;letter-spacing:1px}.post h3{margin:14px 0 7px}.post p{color:#d6cce0;line-height:1.5;white-space:pre-wrap}.post-img{width:100%;max-height:500px;object-fit:cover;border-radius:14px;margin-top:8px}.tags{display:flex;gap:7px;flex-wrap:wrap}.tag{font-size:11px;color:#d8bcff;background:#241534;padding:5px 8px;border-radius:99px}.actions{display:flex;gap:7px;border-top:1px solid var(--line);margin-top:14px;padding-top:10px}.actions button{background:none;border:0;color:var(--muted);padding:7px;border-radius:9px}.actions button:hover{background:#1d1427;color:white}.comments{margin-top:8px;display:none}.comments.show{display:block}.comment{padding:8px 0;border-bottom:1px solid #211829;font-size:13px}.comment b{color:white}.comment-input{display:flex;gap:7px;margin-top:9px}.comment-input input{flex:1;background:#0b0810;color:white;border:1px solid var(--line);border-radius:10px;padding:9px}
+.rightbar{padding:16px;height:max-content;position:sticky;top:20px}.rightbar h3{font-size:13px;letter-spacing:1px}.rank{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}.rank .n{color:var(--purple2);font-weight:800}.badge{display:inline-block;background:#241534;color:#d8bcff;border:1px solid #42265c;border-radius:99px;padding:5px 8px;font-size:10px;margin:3px}
+.empty{text-align:center;color:var(--muted);padding:40px 15px}.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}.modal.open{display:flex}.modal-card{width:min(560px,100%);padding:20px}.modal-card h2{margin-top:0}.close{float:right;background:none;border:0;color:var(--muted);font-size:20px}
+.preview{max-width:100%;max-height:220px;border-radius:12px;margin:4px 0 12px;display:none}
+.notice{background:#160d20;border:1px solid #35203f;border-radius:12px;padding:10px;color:#bfb0c9;font-size:11px;line-height:1.45;margin-top:12px}
+@media(max-width:1000px){.app{grid-template-columns:190px minmax(0,1fr)}.rightbar{display:none}}
+@media(max-width:700px){.app{display:block;padding:10px}.sidebar{position:static;height:auto;margin-bottom:10px}.nav{display:flex;overflow:auto;margin-top:15px}.nav button{white-space:nowrap}.small-user{display:none}.top{position:sticky;top:0;z-index:3;padding:8px 0;background:#08060df2}.post{border-radius:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo">XI'AN<span>EVERYTHING HAS A SECRET.</span></div>
+  <div class="nav">
+    <button class="active" data-view="home">⌂ Home</button>
+    <button data-view="latest">◷ Latest</button>
+    <button data-view="trending">🔥 Trending</button>
+    <button data-view="profile">♙ My profile</button>
+    <button onclick="openModal()">＋ Create Case</button>
+  </div>
+  <div class="small-user"><div class="avatar" id="sideAvatar">X</div><div><b id="sideName">@xianuser</b><div class="muted">Early Member</div></div></div>
+</aside>
+
+<main class="main">
+  <div class="top"><input id="search" class="search" placeholder="🔍 Search cases, users or tags..."></div>
+  <section id="content"></section>
+</main>
+
+<aside class="rightbar">
+  <h3>🏆 XI'AN RANKINGS</h3>
+  <div id="ranking"></div>
+  <h3 style="margin-top:22px">🏅 MY BADGES</h3>
+  <div><span class="badge">EARLY MEMBER</span><span class="badge">SECRET KEEPER</span></div>
+  <div class="notice">Esta V1 es un prototipo local. Los datos se guardan en este navegador. Para que varias personas usen la misma cuenta y vean los mismos posts necesitaremos conectar una base de datos en la siguiente etapa.</div>
+</aside>
+</div>
+
+<div class="modal" id="modal">
+<div class="modal-card">
+<button class="close" onclick="closeModal()">×</button>
+<h2>＋ Create Case</h2>
+<input id="title" placeholder="Título del caso">
+<select id="category"><option>Fakeland</option><option>Drama</option><option>Relaciones</option><option>Confesiones</option><option>Otros</option></select>
+<textarea id="context" rows="5" placeholder="Contexto de la publicación..."></textarea>
+<input id="image" type="file" accept="image/*">
+<img id="preview" class="preview">
+<div class="row"><button class="btn primary" onclick="publishCase()">Publish Case</button><button class="btn" onclick="closeModal()">Cancel</button></div>
+<div class="notice">Usá la plataforma para contenido de Fakeland y evitá datos personales, amenazas, doxxing o acusaciones sobre personas reales.</div>
+</div>
+</div>
+
+<script>
+const KEY='xianSecretsV1';
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||{
+ user:{name:'Xi’an User',username:'xianuser',avatar:''},
+ posts:[
+  {id:1,title:'Bienvenidos a Xi’an Secrets',category:'Fakeland',context:'Este es el primer case de la plataforma. Probá las reacciones, comentarios y el buscador.',image:'',likes:18,views:42,comments:[{u:'@helen',t:'La estética está increíble 🖤'}],date:'14/08/2026'}
+ ],
+ next:2
+};
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function avatarHTML(u){return u.avatar?`<img class="avatar" src="${u.avatar}">`:`<div class="avatar">${(u.username||'X')[0].toUpperCase()}</div>`}
+function render(view='home',query=''){
+ const q=query.toLowerCase();
+ let posts=[...data.posts];
+ if(view==='latest') posts.reverse();
+ if(view==='trending') posts.sort((a,b)=>(b.likes+b.comments.length)-(a.likes+a.comments.length));
+ if(q) posts=posts.filter(p=>(p.title+p.context+p.category).toLowerCase().includes(q));
+ if(view==='profile') posts=posts.filter(p=>true);
+ document.getElementById('content').innerHTML=`
+ ${view==='profile'?`<div class="post" style="text-align:center">${avatarHTML(data.user)}<h2>@${data.user.username}</h2><p>🖤  ${data.posts.length} posts &nbsp; • &nbsp; 🏅 2 badges</p></div>`:''}
+ ${posts.length?posts.map(postHTML).join(''):`<div class="empty">No encontramos secretos con esa búsqueda.</div>`}`;
+ document.getElementById('sideName').textContent='@'+data.user.username;
+ document.getElementById('sideAvatar').textContent=data.user.username[0].toUpperCase();
+ renderRanking();
+}
+function postHTML(p){
+ return `<article class="post">
+ <div class="post-head">${avatarHTML(data.user)}<div><strong>@${data.user.username}</strong><div class="muted">${p.date} · 🏷️ ${p.category}</div></div><div class="case">CASE #${String(p.id).padStart(3,'0')}</div></div>
+ <h3>${esc(p.title)}</h3><p>${esc(p.context)}</p>${p.image?`<img class="post-img" src="${p.image}">`:''}
+ <div class="actions"><button onclick="like(${p.id})">❤️ ${p.likes}</button><button onclick="toggleComments(${p.id})">💬 ${p.comments.length}</button><button onclick="react(${p.id})">👀 ${p.views}</button><button onclick="share(${p.id})">↗ Share</button></div>
+ <div class="comments" id="comments-${p.id}">${p.comments.map(c=>`<div class="comment"><b>${esc(c.u)}</b> ${esc(c.t)}</div>`).join('')}<div class="comment-input"><input id="ci-${p.id}" placeholder="Escribí un comentario..."><button class="btn small" onclick="comment(${p.id})">Send</button></div></div>
+ </article>`;
+}
+function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function like(id){let p=data.posts.find(x=>x.id===id);p.likes++;save();render()}
+function react(id){let p=data.posts.find(x=>x.id===id);p.views++;save();render()}
+function toggleComments(id){document.getElementById('comments-'+id)?.classList.toggle('show')}
+function comment(id){let el=document.getElementById('ci-'+id),t=el.value.trim();if(!t)return;data.posts.find(x=>x.id===id).comments.push({u:'@'+data.user.username,t});save();render();setTimeout(()=>document.getElementById('comments-'+id)?.classList.add('show'),20)}
+function share(id){navigator.clipboard?.writeText(location.href+'#case-'+id);alert('Link copiado (en esta V1 apunta a la página local).')}
+function renderRanking(){
+ let arr=data.posts.map(p=>({u:'@'+data.user.username,score:p.likes+p.comments.length*3})).sort((a,b)=>b.score-a.score).slice(0,5);
+ document.getElementById('ranking').innerHTML=arr.map((x,i)=>`<div class="rank"><span class="n">${i+1}</span>${x.u}<span style="margin-left:auto;color:var(--muted)">${x.score} XP</span></div>`).join('');
+}
+function openModal(){document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('image').addEventListener('change',e=>{let f=e.target.files[0],p=document.getElementById('preview');if(f){p.src=URL.createObjectURL(f);p.style.display='block'}})
+async function publishCase(){
+ let title=document.getElementById('title').value.trim(), context=document.getElementById('context').value.trim(),cat=document.getElementById('category').value,img=document.getElementById('image').files[0];
+ if(!title||!context){alert('Completá título y contexto.');return}
+ let image='';
+ if(img){image=await fileToDataURL(img)}
+ data.posts.push({id:data.next++,title,category:cat,context,image,likes:0,views:0,comments:[],date:new Date().toLocaleDateString('es-AR')});
+ save();['title','context'].forEach(x=>document.getElementById(x).value='');document.getElementById('image').value='';document.getElementById('preview').style.display='none';closeModal();render()
+}
+function fileToDataURL(file){return new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
+document.querySelectorAll('.nav button[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.view,document.getElementById('search').value)})
+document.getElementById('search').addEventListener('input',e=>render('home',e.target.value));
+render();
+</script>
+</body>
+</html>
